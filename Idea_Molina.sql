@@ -11,7 +11,7 @@ CREATE TABLE Usuarios (
     email VARCHAR(100) UNIQUE NOT NULL,
     telefono VARCHAR(20),
     direccion VARCHAR(150),
-    fecha_registro DATE DEFAULT (CURRENT_DATE)
+    fecha_pedido DATE DEFAULT (CURRENT_DATE)
 );
 
 CREATE TABLE Proveedores (
@@ -34,16 +34,16 @@ CREATE TABLE Materiales (
 
 CREATE TABLE Productos (
     id_producto INT AUTO_INCREMENT PRIMARY KEY,
-    nombre VARCHAR(100) NOT NULL,
-    descripcion TEXT,
+    nombre VARCHAR(50) NOT NULL,
+    descripcion VARCHAR(50) NOT NULL,
     precio DECIMAL(10,2) NOT NULL,
-    fecha_creacion DATE DEFAULT (CURRENT_DATE)
+    stock_producto INT DEFAULT 0,
 );
 
 CREATE TABLE Producto_material (
     id_producto INT,
     id_material INT,
-    cantidad_usada INT NOT NULL,
+    cantidad_usado INT NOT NULL,
     PRIMARY KEY (id_producto, id_material),
     FOREIGN KEY (id_producto) REFERENCES Productos(id_producto),
     FOREIGN KEY (id_material) REFERENCES Materiales(id_material)
